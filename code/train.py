@@ -26,7 +26,7 @@ def run(px,seed):
             v=np.nanmean(iou(cm(predict(m,img,vb),crop(y,vb),crop(z,vb)==2)));
             if v>best[0]:best=(v,copy.deepcopy(m.state_dict()),e)
     m.load_state_dict(best[1]);r=dict(px=px,seed=seed,val=float(best[0]),step=best[2],test={})
-    for q in(X if px==.05 else [px]):   # the 5 cm model is also tried on coarser images it was not taught on
+    for q in(X if px==.05 else [px]):   # the 5 cm model is also tried on coarser images it was not trained on
         P=predict(m,X[q],tb);np.save(f+f'_on{int(q*100):02d}.npy',P);c=cm(P,crop(y,tb),crop(z,tb)==3);r['test'][str(q)]=dict(miou=float(np.nanmean(iou(c))),iou=iou(c).tolist(),cm=c.tolist())
     if seed==0:torch.save(best[1],f+'.pt')
     json.dump(r,open(f+'.json','w'));print(px,seed,'val',round(best[0],1),{k:round(v['miou'],1) for k,v in r['test'].items()},round(time.time()-t),'s',flush=True)

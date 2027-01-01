@@ -1,4 +1,4 @@
-"""Which label changes moved the scores? Needs g5_draft.npz: the grid made from the draft labels."""
+"""Effect of each label change on the scores. Needs g5_draft.npz: the grid made from the draft labels."""
 import sys;sys.path.insert(0,'../code')
 from net import *
 d=np.load('g5.npz');o=np.load('g5_draft.npz');z=d['z'];b=box(z,3);cr=lambda v:v[b[0]:b[1],b[2]:b[3]]

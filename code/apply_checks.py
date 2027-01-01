@@ -1,4 +1,4 @@
-"""Write the person's checked answers into the label file. The draft label stays in `label_draft`."""
+"""Write the checked labels into the label file. The draft label stays in `label_draft`."""
 import json,sys,geopandas as gpd,os,shutil
 G='../labels/bosila_roofs.gpkg';A='../labels/checked_answers.json'
 L=dict(C='concrete',M='metal_sheet',U='construction',O='other_roof',N='not_roof',X='unsure')
